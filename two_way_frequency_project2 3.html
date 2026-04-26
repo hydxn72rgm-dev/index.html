@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 2 - Two-Way Frequency Tables</title>
+  <style>
+    body{font-family:Arial, sans-serif;background:#f4f7fb;margin:0;color:#1d2b3a}
+    header{background:linear-gradient(135deg,#0b3d91,#f58220);color:white;padding:28px;text-align:center}
+    .container{max-width:980px;margin:25px auto;padding:0 18px}
+    .card{background:white;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+    h2{color:#0b3d91} label{font-weight:bold;display:block;margin-top:10px}
+    input{width:95%;padding:10px;margin-top:5px;border:1px solid #ccd6e0;border-radius:10px}
+    button{background:#f58220;color:white;border:none;padding:12px 18px;border-radius:12px;margin-top:15px;font-weight:bold;cursor:pointer}
+    button:hover{background:#d96b12}
+    table{width:100%;border-collapse:collapse;margin-top:15px;background:white}
+    th,td{border:1px solid #b9c6d3;padding:12px;text-align:center}
+    th{background:#0b3d91;color:white}.total{background:#fff0df;font-weight:bold}.answer{font-size:18px;line-height:1.6}.small{color:#526273;font-size:14px}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Project 2: Interactive Math Website</h1>
+  <h3>Lesson 10.1: Two-Way Frequency Tables</h3>
+  <p>Grade 9 Math Project</p>
+</header>
+<div class="container">
+  <div class="card">
+    <h2>Project Idea</h2>
+    <p>This website helps students create a two-way frequency table, calculate totals, relative frequencies, and conditional relative frequencies. It is based on Lesson 10.1: Two-Way Frequency Tables.</p>
+  </div>
+
+  <div class="card">
+    <h2>Enter Survey Data</h2>
+    <p class="small">Example: Students choose Tea or Coffee, grouped by Male and Female.</p>
+    <label>Row 1 name</label><input id="r1" value="Male">
+    <label>Row 2 name</label><input id="r2" value="Female">
+    <label>Column 1 name</label><input id="c1" value="Tea">
+    <label>Column 2 name</label><input id="c2" value="Coffee">
+    <label>Row 1 + Column 1</label><input id="a" type="number" value="20">
+    <label>Row 1 + Column 2</label><input id="b" type="number" value="5">
+    <label>Row 2 + Column 1</label><input id="c" type="number" value="10">
+    <label>Row 2 + Column 2</label><input id="d" type="number" value="15">
+    <button onclick="calculate()">Calculate Table</button>
+  </div>
+
+  <div class="card" id="output"></div>
+
+  <div class="card">
+    <h2>Reflection</h2>
+    <p><b>What did I do well?</b> I created a clear interactive website that calculates two-way frequency tables accurately.</p>
+    <p><b>How could I improve?</b> I could add more categories, graphs, and a quiz mode for extra practice.</p>
+  </div>
+</div>
+<script>
+function pct(x,total){return total===0?'0%':((x/total)*100).toFixed(1)+'%'}
+function calculate(){
+  let r1=document.getElementById('r1').value||'Row 1';
+  let r2=document.getElementById('r2').value||'Row 2';
+  let c1=document.getElementById('c1').value||'Column 1';
+  let c2=document.getElementById('c2').value||'Column 2';
+  let a=+document.getElementById('a').value||0, b=+document.getElementById('b').value||0, c=+document.getElementById('c').value||0, d=+document.getElementById('d').value||0;
+  let rt1=a+b, rt2=c+d, ct1=a+c, ct2=b+d, total=rt1+rt2;
+  document.getElementById('output').innerHTML=`
+  <h2>Two-Way Frequency Table</h2>
+  <table><tr><th></th><th>${c1}</th><th>${c2}</th><th>Total</th></tr>
+  <tr><th>${r1}</th><td>${a}</td><td>${b}</td><td class="total">${rt1}</td></tr>
+  <tr><th>${r2}</th><td>${c}</td><td>${d}</td><td class="total">${rt2}</td></tr>
+  <tr><th>Total</th><td class="total">${ct1}</td><td class="total">${ct2}</td><td class="total">${total}</td></tr></table>
+  <h2>Relative Frequencies</h2>
+  <table><tr><th></th><th>${c1}</th><th>${c2}</th><th>Total</th></tr>
+  <tr><th>${r1}</th><td>${pct(a,total)}</td><td>${pct(b,total)}</td><td class="total">${pct(rt1,total)}</td></tr>
+  <tr><th>${r2}</th><td>${pct(c,total)}</td><td>${pct(d,total)}</td><td class="total">${pct(rt2,total)}</td></tr>
+  <tr><th>Total</th><td class="total">${pct(ct1,total)}</td><td class="total">${pct(ct2,total)}</td><td class="total">100%</td></tr></table>
+  <h2>Conditional Relative Frequencies by Row</h2>
+  <div class="answer">For ${r1}: ${c1} = ${pct(a,rt1)}, ${c2} = ${pct(b,rt1)}<br>
+  For ${r2}: ${c1} = ${pct(c,rt2)}, ${c2} = ${pct(d,rt2)}</div>
+  <h2>Conclusion</h2>
+  <p class="answer">The table helps us compare categories and decide which choice is more popular for each group.</p>`;
+}
+calculate();
+</script>
+</body>
+</html>
